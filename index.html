@@ -37,8 +37,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease-out,transform 1s ease-out}
 .reveal.is-visible{opacity:1;transform:none}
 
-header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.5s;padding:20px 0}
-header.sc{background:rgba(20,53,92,.95);padding:12px 0;box-shadow:0 20px 40px -10px rgba(20,53,92,.2)}
+/* AGE VERIFICATION */
+.age-section{position:relative;width:100%;height:100vh;background:#000;display:flex;align-items:center;justify-content:center;padding:40px 20px;z-index:100}
+.age-modal{text-align:center;max-width:520px;width:100%}
+.age-flag{margin-bottom:48px;display:flex;justify-content:center}
+.age-flag img{width:200px;height:128px;object-fit:contain;display:block;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
+.age-text{font-family:Mulish,system-ui,sans-serif;font-size:17px;font-weight:500;color:#fff;margin-bottom:48px;letter-spacing:.05em}
+.age-buttons{display:flex;flex-direction:column;gap:20px;align-items:center}
+.age-btn{display:inline-block;padding:18px 48px;font-family:Mulish,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-radius:6px;transition:all .3s ease;min-width:340px;text-align:center;cursor:pointer}
+.age-btn-primary{background:#fff;color:#000;border:2px solid #fff}
+.age-btn-primary:hover{background:transparent;color:#fff;transform:translateY(-2px)}
+.age-btn-secondary{background:transparent;color:#fff;border:2px solid #fff}
+.age-btn-secondary:hover{background:#fff;color:#000;transform:translateY(-2px)}
+@media(min-width:768px){.age-flag img{width:240px;height:154px}.age-text{font-size:18px;margin-bottom:56px}.age-btn{min-width:400px;padding:20px 56px}.age-buttons{gap:24px}}
+@media(max-width:480px){.age-btn{min-width:100%}}
+
+/* HEADER - STICKY (под плашкой) */
+header{position:sticky;top:0;left:0;right:0;z-index:50;transition:.5s;padding:20px 0;background:rgba(20,53,92,.95)}
+header.sc{padding:12px 0;box-shadow:0 20px 40px -10px rgba(20,53,92,.2)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .logo{font-family:'Bodoni Moda',serif;font-size:1.125rem;letter-spacing:.02em;color:var(--cream)}
 .logo b{color:var(--gold);font-weight:400}
@@ -184,6 +200,21 @@ footer{background:var(--navy);padding-top:96px}
 </head>
 <body>
 
+<!-- 1. AGE VERIFICATION (ПЕРВЫЙ БЛОК) -->
+<section class="age-section" id="ageSection">
+  <div class="age-modal">
+    <div class="age-flag">
+      <img src="https://flagcdn.com/ar.svg" alt="Bandera de la República Argentina">
+    </div>
+    <p class="age-text">Por favor, confirmá tu edad</p>
+    <div class="age-buttons">
+      <a href="https://willowblue.shop" class="age-btn age-btn-primary">TENGO 18 AÑOS O MÁS</a>
+      <a href="https://willowblue.shop" class="age-btn age-btn-secondary">TENGO MENOS DE 18 AÑOS</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. HEADER (ПОД ПЛАШКОЙ, STICKY) -->
 <header id="hd">
   <div class="wrap nav-in">
     <a href="#top" class="logo">Puerto Madero <b>Regatta Club</b></a>
